@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { UTable } from '#components'
+  import { UButton, UTable } from '#components'
   import type { TableColumn, TableRow } from '@nuxt/ui'
   import type { Genre, Platform } from '~/types/misc'
   import type { Demo } from '~/composables/useDemosList'
@@ -13,8 +13,24 @@
   const columns: TableColumn<Demo>[] = [
     {
       accessorKey: 'title',
-      header: 'Title',
       cell: ({ row }) => row.getValue('title'),
+      enableSorting: true,
+      header: ({ column }) => {
+        const isSorted = column.getIsSorted()
+
+        return h(UButton, {
+          color: 'neutral',
+          variant: 'ghost',
+          label: 'Title',
+          icon: isSorted
+            ? isSorted === 'asc'
+              ? 'i-lucide-arrow-up-narrow-wide'
+              : 'i-lucide-arrow-down-wide-narrow'
+            : 'i-lucide-arrow-up-down',
+          class: '-mx-2.5',
+          onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+        })
+      },
     },
     {
       accessorKey: 'genres',
