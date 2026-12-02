@@ -4,6 +4,10 @@
   import type { Genre, Platform } from '~/types/misc'
   import type { Demo } from '~/composables/useDemosList'
 
+  definePageMeta({
+    layout: 'dashboard-tester',
+  })
+
   const { data: demos, pending: loadingDemos } = useDemosList()
 
   const columns: TableColumn<Demo>[] = [
