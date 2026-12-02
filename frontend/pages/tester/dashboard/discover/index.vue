@@ -9,6 +9,10 @@
   })
 
   const { data: demos, pending: loadingDemos } = useDemosList()
+  const { platformList } = await useConstants()
+  const selectedPlatforms = ref(
+    platformList.value.map((platform) => platform.value),
+  )
 
   const columns: TableColumn<Demo>[] = [
     {
@@ -41,6 +45,14 @@
       accessorKey: 'platforms',
       header: 'Platforms',
       cell: ({ row }) => convertToNameList(row.getValue('platforms')),
+      filterFn: (row, columnId, filterValue: string[]) => {
+        if (filterValue.length === 0) return true
+
+        const platforms = row.getValue<Platform[]>(columnId)
+        return platforms.some((platform) =>
+          filterValue.includes(String(platform.id)),
+        )
+      },
     },
     {
       accessorKey: 'version',
@@ -48,6 +60,13 @@
       cell: ({ row }) => row.getValue('version'),
     },
   ]
+
+  const columnFilters = ref([
+    {
+      id: 'platforms',
+      value: [...selectedPlatforms.value],
+    },
+  ])
 
   async function onSelect(e: Event, row: TableRow<Demo>) {
     const submission_id = row.original.s_id
@@ -59,13 +78,28 @@
     const genreNames = genres.map((g) => g.name)
     return genreNames.join(', ')
   }
+
+  function updatePlatformFilter(platformIds: string[]) {
+    columnFilters.value = [{ id: 'platforms', value: platformIds }]
+  }
 </script>
 
 <template>
-  <section>
+  <section class="flex flex-col gap-3">
     <h2 class="text-2xl">Open Demos</h2>
 
+    <section>
+      <h3 class="font-bold mb-1">Filters</h3>
+      <UCheckboxGroup
+        v-model="selectedPlatforms"
+        :items="platformList"
+        @update:model-value="updatePlatformFilter"
+      >
+      </UCheckboxGroup>
+    </section>
+
     <UTable
+      v-model:column-filters="columnFilters"
       :data="demos ?? []"
       class="flex-1"
       :loading="loadingDemos"
@@ -76,5 +110,3 @@
     />
   </section>
 </template>
-
-<style lang="scss" scoped></style>
