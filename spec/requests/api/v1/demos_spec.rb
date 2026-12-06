@@ -28,9 +28,24 @@ RSpec.describe "Api::V1::Demos", type: :request do
   end
 
   describe "GET /show" do
-    # it "returns http success" do
-    #   get "/api/v1/demos"
-    #   expect(response).to have_http_status(:success)
-    # end
+    it "returns a live demo by s_id" do
+      demo = create(:submission, status: "live")
+
+      get "/api/v1/demos/#{demo.s_id}", headers: authenticated_header(game_tester)
+
+      json = JSON.parse(response.body)
+      expect(response).to have_http_status(:success)
+      expect(json.dig("data", "s_id")).to eq(demo.s_id)
+      expect(json.dig("data", "title")).to eq(demo.title)
+    end
+
+    it "does not return a non-live submission" do
+      submission = create(:submission, status: "prep")
+
+      get "/api/v1/demos/#{submission.s_id}", headers: authenticated_header(game_tester)
+
+      expect(response).to have_http_status(:not_found)
+      expect(JSON.parse(response.body)["errors"]).to include("Demo not found")
+    end
   end
 end

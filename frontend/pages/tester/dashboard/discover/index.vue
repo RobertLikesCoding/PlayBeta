@@ -80,7 +80,7 @@
   async function onSelect(e: Event, row: TableRow<Demo>) {
     const submission_id = row.original.s_id
 
-    await navigateTo(`/tester/submissions/${submission_id}`)
+    await navigateTo(`/tester/dashboard/discover/${submission_id}`)
   }
 
   function convertToNameList(genres: Genre[] | Platform[]) {
