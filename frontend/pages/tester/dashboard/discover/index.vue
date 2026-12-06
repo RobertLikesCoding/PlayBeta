@@ -9,10 +9,9 @@
   })
 
   const { data: demos, pending: loadingDemos } = useDemosList()
-  const { platformList } = await useConstants()
-  const selectedPlatforms = ref(
-    platformList.value.map((platform) => platform.value),
-  )
+  const { platformList, genreList } = await useConstants()
+  const selectedPlatforms = ref<string[]>([])
+  const selectedGenres = ref<string[]>([])
 
   const columns: TableColumn<Demo>[] = [
     {
@@ -40,6 +39,12 @@
       accessorKey: 'genres',
       header: 'Genre',
       cell: ({ row }) => convertToNameList(row.getValue('genres')),
+      filterFn: (row, columnId, filterValue: string[]) => {
+        if (filterValue.length === 0) return true
+
+        const genres = row.getValue<Genre[]>(columnId)
+        return genres.some((genre) => filterValue.includes(String(genre.id)))
+      },
     },
     {
       accessorKey: 'platforms',
@@ -66,6 +71,10 @@
       id: 'platforms',
       value: [...selectedPlatforms.value],
     },
+    {
+      id: 'genres',
+      value: [...selectedGenres.value],
+    },
   ])
 
   async function onSelect(e: Event, row: TableRow<Demo>) {
@@ -82,20 +91,37 @@
   function updatePlatformFilter(platformIds: string[]) {
     columnFilters.value = [{ id: 'platforms', value: platformIds }]
   }
+  function updateGenreFilter(genreIds: string[]) {
+    columnFilters.value = [{ id: 'genres', value: genreIds }]
+  }
 </script>
 
 <template>
   <section class="flex flex-col gap-3">
     <h2 class="text-2xl">Open Demos</h2>
 
-    <section>
-      <h3 class="font-bold mb-1">Filters</h3>
-      <UCheckboxGroup
-        v-model="selectedPlatforms"
-        :items="platformList"
-        @update:model-value="updatePlatformFilter"
-      >
-      </UCheckboxGroup>
+    <section class="flex flex-col">
+      <h3 class="font-bold mb-1 text-xl">Filters</h3>
+      <div class="flex gap-5 items-center">
+        <label for="platforms"> Platforms: </label>
+        <UCheckboxGroup
+          v-model="selectedPlatforms"
+          name="platforms"
+          :items="platformList"
+          orientation="horizontal"
+          @update:model-value="updatePlatformFilter"
+        />
+        <label for="genres"> Genres: </label>
+        <USelect
+          v-model="selectedGenres"
+          name="genres"
+          multiple
+          :items="genreList"
+          placeholder="Filter by genre"
+          class="w-48"
+          @update:model-value="updateGenreFilter"
+        />
+      </div>
     </section>
 
     <UTable
