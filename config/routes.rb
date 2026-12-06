@@ -24,6 +24,8 @@ Rails.application.routes.draw do
           get :constants
         end
       end
+
+      resources :demos, only: [ :index, :show ]
     end
   end
 
