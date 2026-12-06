@@ -2,7 +2,7 @@
   import { UButton, UTable } from '#components'
   import type { TableColumn, TableRow } from '@nuxt/ui'
   import type { Genre, Platform } from '~/types/misc'
-  import type { Demo } from '~/composables/useDemosList'
+  import type { Demo } from '~/composables/useDemos'
 
   definePageMeta({
     layout: 'dashboard-tester',
