@@ -16,7 +16,7 @@ const mockData = [
   },
 ]
 
-vi.mock('~/composables/useSubmissionsList', () => ({
+vi.mock('~/composables/useSubmissions', () => ({
   useSubmissionsList: () => ({
     data: mockData,
     pending: false,
