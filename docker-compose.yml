@@ -22,6 +22,7 @@ services:
     volumes:
       - .:/rails
       - playbeta-bundle:/usr/local/bundle
+      - claude-code-config:/home/root/.claude
     depends_on:
       - db
     environment:
@@ -48,3 +49,4 @@ services:
 volumes:
   playbeta-db-data:
   playbeta-bundle:
+  claude-code-config:
