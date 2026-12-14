@@ -22,10 +22,10 @@ services:
     volumes:
       - .:/rails
       - playbeta-bundle:/usr/local/bundle
+      - claude-code-config:/home/root/.claude
     depends_on:
       - db
     environment:
-      RAILS_ENV: development
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}
     command: sh -c "rm -f /rails/tmp/pids/server.pid && rails server -b 0.0.0.0 -p 3000"
 
@@ -48,3 +48,4 @@ services:
 volumes:
   playbeta-db-data:
   playbeta-bundle:
+  claude-code-config:

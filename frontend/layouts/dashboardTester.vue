@@ -52,10 +52,10 @@
 
   const { user, isLoading, fetchUser } = useCurrentUser()
 
-  type MenuSection = 'participations' | 'profile' | 'settings'
+  type MenuSection = 'discover' | 'profile' | 'settings'
 
   const menu: { section: MenuSection; label: string }[] = [
-    { section: 'participations', label: 'participations' },
+    { section: 'discover', label: 'Discover' },
     { section: 'profile', label: 'Profile' },
     { section: 'settings', label: 'Settings' },
   ]
