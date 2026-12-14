@@ -35,7 +35,7 @@ class Api::V1::DemosController < ApplicationController
     else
       render json: {
         message: "Demo not found",
-        errors: [ submission.errors.full_messages ]
+        errors: [ "Demo not found" ]
       }, status: :not_found
     end
   end
