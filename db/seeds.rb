@@ -22,19 +22,16 @@ end
 puts "created Platforms"
 
 # CREATE DEV USER ACCOUNTS
-GameTester.create!(
-  email: ENV["GAME_TESTER_EMAIL"],
-  password: ENV["GAME_TESTER_PASSWORD"],
-  password_confirmation: ENV["GAME_TESTER_PASSWORD"],
-  birthdate: Date.new(1990, 1, 1)
-)
-GameDeveloper.create!(
-  email: ENV["GAME_DEVELOPER_EMAIL"],
-  password: ENV["GAME_DEVELOPER_PASSWORD"],
-  password_confirmation: ENV["GAME_DEVELOPER_PASSWORD"]
-) do |dev|
-  FactoryBot.create_list(:submission, 3, game_developer: dev)
+GameTester.find_or_create_by!(email: ENV["GAME_TESTER_EMAIL"]) do |tester|
+  tester.password = ENV["GAME_TESTER_PASSWORD"]
+  tester.password_confirmation = ENV["GAME_TESTER_PASSWORD"]
+  tester.birthdate = Date.new(1990, 1, 1)
 end
+game_developer = GameDeveloper.find_or_create_by!(email: ENV["GAME_DEVELOPER_EMAIL"]) do |developer|
+  developer.password = ENV["GAME_DEVELOPER_PASSWORD"]
+  developer.password_confirmation = ENV["GAME_DEVELOPER_PASSWORD"]
+end
+FactoryBot.create_list(:submission, 3, game_developer: game_developer)
 
 # fill db with tester accounts
 FactoryBot.create_list(:game_tester, 100)
