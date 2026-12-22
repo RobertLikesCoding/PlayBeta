@@ -22,11 +22,12 @@ services:
     volumes:
       - .:/rails
       - playbeta-bundle:/usr/local/bundle
-      - claude-code-config:/home/root/.claude
+      - claude-code-config:/root/.claude
     depends_on:
       - db
     environment:
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      CLAUDE_CONFIG_DIR: /root/.claude
     command: sh -c "rm -f /rails/tmp/pids/server.pid && rails server -b 0.0.0.0 -p 3000"
 
   frontend:
